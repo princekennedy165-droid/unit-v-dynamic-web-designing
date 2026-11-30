@@ -444,12 +444,31 @@
         and Web Designing.
     </p>
 
+    <!-- STUDENT NAME FOR CERTIFICATE -->
+    <div class="student-name">
+        <label for="studentName">Enter Your Full Name:</label>
+        <input
+            type="text"
+            id="studentName"
+            placeholder="Enter your full name"
+            autocomplete="name"
+        >
+    </div>
+
+<div class="quiz-progress">
+    <div id="quizProgressBar" class="quiz-progress-bar"></div>
+</div>
+
+<p id="quizProgressText">
+    Progress: 0 / 10 questions answered
+</p>
     <div class="lesson-card">
         <h3>Question 1</h3>
         <p>What does HTML stand for?</p>
         <button onclick="checkAnswer(1, 'a')">A. HyperText Markup Language</button>
         <button onclick="checkAnswer(1, 'b')">B. HighText Machine Language</button>
         <p id="result1"></p>
+<p id="explanation1"></p>
     </div>
 
     <div class="lesson-card">
@@ -458,6 +477,7 @@
         <button onclick="checkAnswer(2, 'a')">A. &lt;h1&gt;</button>
         <button onclick="checkAnswer(2, 'b')">B. &lt;p&gt;</button>
         <p id="result2"></p>
+        <p id="explanation2"></p>
     </div>
 
     <div class="lesson-card">
@@ -466,6 +486,7 @@
         <button onclick="checkAnswer(3, 'a')">A. &lt;img&gt;</button>
         <button onclick="checkAnswer(3, 'b')">B. &lt;table&gt;</button>
         <p id="result3"></p>
+        <p id="explanation3"></p>
     </div>
 
     <div class="lesson-card">
@@ -474,6 +495,7 @@
         <button onclick="checkAnswer(4, 'a')">A. &lt;a&gt;</button>
         <button onclick="checkAnswer(4, 'b')">B. &lt;div&gt;</button>
         <p id="result4"></p>
+        <p id="explanation4"></p>
     </div>
 
     <div class="lesson-card">
@@ -482,6 +504,7 @@
         <button onclick="checkAnswer(5, 'a')">A. To style web pages</button>
         <button onclick="checkAnswer(5, 'b')">B. To store information</button>
         <p id="result5"></p>
+        <p id="explanation5"></p>
     </div>
 
     <div class="lesson-card">
@@ -490,6 +513,7 @@
         <button onclick="checkAnswer(6, 'a')">A. &lt;td&gt;</button>
         <button onclick="checkAnswer(6, 'b')">B. &lt;tr&gt;</button>
         <p id="result6"></p>
+        <p id="explanation6"></p>
     </div>
 
     <div class="lesson-card">
@@ -498,6 +522,7 @@
         <button onclick="checkAnswer(7, 'a')">A. JavaScript</button>
         <button onclick="checkAnswer(7, 'b')">B. HTML</button>
         <p id="result7"></p>
+        <p id="explanation7"></p>
     </div>
 
     <div class="lesson-card">
@@ -506,6 +531,7 @@
         <button onclick="checkAnswer(8, 'a')">A. src</button>
         <button onclick="checkAnswer(8, 'b')">B. href</button>
         <p id="result8"></p>
+        <p id="explanation8"></p>
     </div>
 
     <div class="lesson-card">
@@ -514,6 +540,7 @@
         <button onclick="checkAnswer(9, 'a')">A. Designing websites</button>
         <button onclick="checkAnswer(9, 'b')">B. Playing music</button>
         <p id="result9"></p>
+        <p id="explanation9"></p>
     </div>
 
     <div class="lesson-card">
@@ -522,10 +549,25 @@
         <button onclick="checkAnswer(10, 'a')">A. &lt;h1&gt;</button>
         <button onclick="checkAnswer(10, 'b')">B. &lt;h6&gt;</button>
         <p id="result10"></p>
+        <p id="explanation10"></p>
     </div>
 
     <h3 id="quizScore"></h3>
+<button onclick="restartQuiz()">Restart Quiz</button>
 
+    <!-- CERTIFICATE OF COMPLETION -->
+    <div id="certificateArea" class="certificate-area" style="display: none;">
+        <div class="certificate">
+            <h2>Certificate of Completion</h2>
+            <p class="certificate-subtitle">This certificate is proudly presented to</p>
+            <h1 id="certificateName"></h1>
+            <p>For successfully completing the Unit V - Dynamic Web Designing Quiz.</p>
+            <h3 id="certificateScore"></h3>
+            <p id="certificateDate"></p>
+            <p class="certificate-award">Congratulations on your achievement!</p>
+        </div>
+        <button type="button" onclick="window.print()">Print Certificate</button>
+    </div>
 </section>
 
 
