@@ -1,0 +1,346 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f4ef;
+    color: #19251f;
+}
+
+/* HEADER */
+
+header {
+    background-color: #17251f;
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    color: #b9f36b;
+}
+
+/* NAVIGATION */
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #b9f36b;
+}
+
+/* HOME SECTION */
+
+#home {
+    background-color: #17251f;
+    color: white;
+    text-align: center;
+    padding: 120px 20px;
+}
+
+#home h1 {
+    font-size: 50px;
+    color: #b9f36b;
+}
+
+#home p {
+    font-size: 20px;
+}
+
+/* BUTTON */
+
+button {
+    background-color: #b9f36b;
+    color: #17251f;
+    padding: 15px 25px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+/* CONTENT SECTIONS */
+
+section {
+    padding: 70px 40px;
+    text-align: center;
+}
+
+section h2 {
+    color: darkgreen;
+}
+
+/* FOOTER */
+
+footer {
+    background-color: #17251f;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+/* HTML LESSON DESIGN */
+
+#html {
+    background-color: #f5f4ef;
+    padding: 70px 40px;
+}
+
+#html > h2 {
+    color: darkgreen;
+    font-size: 32px;
+}
+
+#html > p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.lesson-card {
+    background-color: white;
+    padding: 25px;
+    margin: 25px auto;
+    max-width: 900px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+.lesson-card h3 {
+    color: darkgreen;
+    font-size: 22px;
+}
+
+.lesson-card p,
+.lesson-card li {
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.lesson-card pre {
+    background-color: #202c39;
+    color: #a8ff60;
+    padding: 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.lesson-card code {
+    font-size: 15px;
+}
+
+.lesson-card ul {
+    padding-left: 25px;
+}
+/* HTML ELEMENTS LESSON DESIGN */
+
+#elements {
+    background-color: #f5f4ef;
+    padding: 70px 40px;
+}
+
+#elements > h2 {
+    color: darkgreen;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+#elements > p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* LESSON CARDS */
+
+#elements .lesson-card {
+    background-color: white;
+    padding: 25px;
+    margin: 25px auto;
+    max-width: 900px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+#elements .lesson-card h3 {
+    color: darkgreen;
+    font-size: 22px;
+}
+
+#elements .lesson-card h4 {
+    color: #17251f;
+}
+
+#elements .lesson-card p,
+#elements .lesson-card li {
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+#elements .lesson-card pre {
+    background-color: #202c39;
+    color: #a8ff60;
+    padding: 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+#elements .lesson-card code {
+    font-size: 15px;
+}
+
+#elements .lesson-card ul {
+    padding-left: 25px;
+}
+/* PRACTICAL DEMONSTRATIONS DESIGN */
+
+#demonstrations {
+    background-color: #f5f4ef;
+    padding: 70px 40px;
+}
+
+#demonstrations > h2 {
+    color: darkgreen;
+    font-size: 32px;
+}
+
+#demonstrations > p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+#demonstrations .lesson-card {
+    background-color: white;
+    padding: 30px;
+    margin: 25px auto;
+    max-width: 900px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+#demonstrations .lesson-card h3 {
+    color: darkgreen;
+    font-size: 22px;
+}
+
+#demonstrations .lesson-card p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* TABLE DESIGN */
+
+.demo-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.demo-table th {
+    background-color: #17251f;
+    color: white;
+    padding: 15px;
+}
+
+.demo-table td {
+    padding: 15px;
+    border: 1px solid #ddd;
+}
+
+.demo-table tr:nth-child(even) {
+    background-color: #f0f5e9;
+}
+
+/* IMAGE DESIGN */
+
+.demo-image {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+/* HYPERLINK DESIGN */
+
+#demonstrations a {
+    color: darkgreen;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+#demonstrations a:hover {
+    color: #75a82b;
+    text-decoration: underline;
+}
+/* PRACTICE QUIZ DESIGN */
+
+#practice {
+    background-color: #f5f4ef;
+    padding: 70px 40px;
+}
+
+#practice > h2 {
+    color: darkgreen;
+    font-size: 32px;
+}
+
+#practice > p {
+    font-size: 18px;
+}
+
+#practice .lesson-card {
+    max-width: 700px;
+}
+
+#practice button {
+    margin: 8px;
+    padding: 12px 20px;
+    border-radius: 6px;
+}
+
+#practice button:hover {
+    background-color: #8fc944;
+}
+
+#practice .lesson-card p[id^="result"] {
+    font-weight: bold;
+    color: darkgreen;
+    margin-top: 20px;
+}
+/* ABOUT SECTION DESIGN */
+
+#about {
+    background-color: #f5f4ef;
+    padding: 70px 40px;
+}
+
+#about > h2 {
+    color: darkgreen;
+    font-size: 32px;
+}
+
+#about .lesson-card {
+    max-width: 900px;
+}
+
+#about .lesson-card h3 {
+    color: darkgreen;
+    margin-top: 25px;
+}
+
+#about .lesson-card ul {
+    line-height: 2;
+}
+
+/* FOOTER DESIGN */
+
+footer p {
+    line-height: 1.8;
+}
