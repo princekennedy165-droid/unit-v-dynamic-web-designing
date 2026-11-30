@@ -63,6 +63,11 @@ button {
     border-radius: 5px;
 }
 
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 /* CONTENT SECTIONS */
 
 section {
@@ -82,6 +87,7 @@ footer {
     text-align: center;
     padding: 25px;
 }
+
 /* HTML LESSON DESIGN */
 
 #html {
@@ -136,6 +142,7 @@ footer {
 .lesson-card ul {
     padding-left: 25px;
 }
+
 /* HTML ELEMENTS LESSON DESIGN */
 
 #elements {
@@ -197,6 +204,7 @@ footer {
 #elements .lesson-card ul {
     padding-left: 25px;
 }
+
 /* PRACTICAL DEMONSTRATIONS DESIGN */
 
 #demonstrations {
@@ -279,6 +287,7 @@ footer {
     color: #75a82b;
     text-decoration: underline;
 }
+
 /* PRACTICE QUIZ DESIGN */
 
 #practice {
@@ -305,7 +314,7 @@ footer {
     border-radius: 6px;
 }
 
-#practice button:hover {
+#practice button:hover:not(:disabled) {
     background-color: #8fc944;
 }
 
@@ -314,6 +323,40 @@ footer {
     color: darkgreen;
     margin-top: 20px;
 }
+
+/* STUDENT NAME FIELD */
+
+.student-name {
+    max-width: 700px;
+    margin: 25px auto;
+    padding: 22px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    text-align: left;
+}
+
+.student-name label {
+    display: block;
+    margin-bottom: 10px;
+    color: #17251f;
+    font-weight: bold;
+}
+
+.student-name input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #b8c5b8;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.student-name input:focus {
+    outline: 2px solid #8fc944;
+    border-color: #2e7d32;
+}
+
 /* ABOUT SECTION DESIGN */
 
 #about {
@@ -343,4 +386,204 @@ footer {
 
 footer p {
     line-height: 1.8;
+}
+
+/* QUIZ PROGRESS BAR */
+
+.quiz-progress {
+    width: 100%;
+    max-width: 700px;
+    height: 18px;
+    margin: 20px auto 8px;
+    background: #e0e0e0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.quiz-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #2e7d32;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+#quizProgressText {
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* QUIZ ANSWER EXPLANATIONS */
+
+p[id^="explanation"]:not(:empty) {
+    margin-top: 10px;
+    padding: 12px;
+    background: #e8f5e9;
+    border-left: 4px solid #2e7d32;
+    border-radius: 5px;
+    color: #245b2a;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* CERTIFICATE OF COMPLETION */
+
+.certificate-area {
+    max-width: 900px;
+    margin: 45px auto 20px;
+    text-align: center;
+}
+
+.certificate {
+    position: relative;
+    box-sizing: border-box;
+    padding: 55px 45px;
+    background: #fffdf5;
+    border: 12px double #b58a2a;
+    outline: 3px solid #1d4d35;
+    outline-offset: -22px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    text-align: center;
+}
+
+.certificate::before,
+.certificate::after {
+    content: "✦";
+    display: block;
+    color: #b58a2a;
+    font-size: 30px;
+}
+
+.certificate h2 {
+    margin: 15px 0;
+    color: #1d4d35;
+    font-family: Georgia, serif;
+    font-size: 34px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.certificate-subtitle {
+    margin-top: 25px;
+    color: #555;
+    font-size: 18px;
+    font-style: italic;
+}
+
+.certificate h1 {
+    margin: 20px 0;
+    padding-bottom: 12px;
+    color: #17251f;
+    border-bottom: 2px solid #b58a2a;
+    font-family: Georgia, serif;
+    font-size: 38px;
+}
+
+.certificate p {
+    color: #333;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.certificate h3 {
+    margin: 22px 0;
+    color: #1d4d35;
+    font-size: 22px;
+}
+
+.certificate .certificate-award {
+    margin-top: 25px;
+    color: #9a711d;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#certificateArea > button {
+    margin-top: 22px;
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 800px) {
+    header {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+
+    section {
+        padding: 45px 18px;
+    }
+
+    #home h1 {
+        font-size: 36px;
+    }
+
+    .certificate {
+        padding: 45px 25px;
+    }
+
+    .certificate h2 {
+        font-size: 26px;
+    }
+
+    .certificate h1 {
+        font-size: 30px;
+    }
+}
+
+/* PRINT ONLY THE CERTIFICATE */
+
+@media print {
+    @page {
+        size: landscape;
+        margin: 12mm;
+    }
+
+    body {
+        background: white;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    #certificateArea,
+    #certificateArea * {
+        visibility: visible !important;
+    }
+
+    #certificateArea {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+    .certificate {
+        width: 100%;
+        min-height: 175mm;
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    #certificateArea > button {
+        display: none !important;
+    }
 }
