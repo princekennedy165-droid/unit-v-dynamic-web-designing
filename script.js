@@ -1,34 +1,65 @@
-alert("Welcome to my first website!");
+// HTML PRACTICE QUIZ
 
-function greetVisitor() {
-    alert("Thank you for visiting my website!");
-}
-// PRACTICE QUIZ
+const correctAnswers = {
+    1: "a",
+    2: "b",
+    3: "a",
+    4: "a",
+    5: "a",
+    6: "b",
+    7: "a",
+    8: "b",
+    9: "a",
+    10: "a"
+};
+
+let score = 0;
+let answeredQuestions = [];
 
 function checkAnswer(question, answer) {
 
-    if (question === 1) {
+    // Prevent answering the same question more than once
+    if (answeredQuestions.includes(question)) {
+        return;
+    }
 
-        if (answer === "a") {
-            document.getElementById("result1").innerHTML =
-                "Correct! HTML means HyperText Markup Language.";
-        } else {
-            document.getElementById("result1").innerHTML =
-                "Incorrect! Try again.";
-        }
+    answeredQuestions.push(question);
+
+    const result = document.getElementById("result" + question);
+
+    if (answer === correctAnswers[question]) {
+
+        score++;
+
+        result.textContent = "Correct! Well done!";
+
+    } else {
+
+        result.textContent = "Incorrect! Please try again next time.";
 
     }
 
-    if (question === 2) {
+    // Disable buttons for the answered question
+    const questionCard = result.closest(".lesson-card");
+    const buttons = questionCard.querySelectorAll("button");
 
-        if (answer === "b") {
-            document.getElementById("result2").innerHTML =
-                "Correct! The <p> tag creates a paragraph.";
-        } else {
-            document.getElementById("result2").innerHTML =
-                "Incorrect! Try again.";
-        }
+    buttons.forEach(function(button) {
+        button.disabled = true;
+    });
+
+    // Update the score
+    document.getElementById("quizScore").textContent =
+        "Your Score: " + score + " / 10";
+
+    // Display a completion message
+    if (answeredQuestions.length === 10) {
+
+        document.getElementById("quizScore").textContent =
+            "Quiz Completed! Your Final Score: " + score + " / 10";
 
     }
 
 }
+
+// Display the initial score
+document.getElementById("quizScore").textContent = "Your Score: 0 / 10";
