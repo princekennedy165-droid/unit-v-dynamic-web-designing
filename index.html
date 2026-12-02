@@ -1,629 +1,166 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Unit V - Dynamic Web Designing</title>
-
-    <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Unit V learning resource for Dynamic Web Designing.">
+<title>Unit V | Dynamic Web Designing</title><link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><a class="brand" href="#home"><b>V</b><span>UNIT V<small>Dynamic Web Designing</small></span></a>
+<button id="menuToggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+<nav id="mainNav"><a href="#home">Home</a><a href="#overview">Overview</a><a href="#html">HTML Basics</a><a href="#elements">HTML Elements</a><a href="#dreamweaver">Dreamweaver</a><a href="#lab">HTML Lab</a><a href="#practice">Quiz</a><a href="#about">About</a></nav></header>
+<main id="main">
+<section class="hero" id="home"><div><p class="eyebrow">LEARN • PRACTISE • CREATE</p><h1>Dynamic Web<br><em>Designing</em></h1><p class="lead">A practical learning guide to HTML, website structure, web page elements and Adobe Dreamweaver.</p><a class="btn primary" href="#overview">Start learning →</a> <a class="btn ghost" href="#practice">Take the quiz</a><p class="hero-note">UNIT V INTERACTIVE LEARNING RESOURCE</p></div><div class="hero-art"><div class="code-window"><div class="dots">● ● ● <span>index.html</span></div><pre><code>&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;My Website&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello, web!&lt;/h1&gt;
+    &lt;p&gt;Let's create.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre></div><i>HTML</i><b>CSS</b><strong>JS</strong></div></section>
+<div class="stats"><div><b>25</b><span>Topic areas</span></div><div><b>03</b><span>Core technologies</span></div><div><b>10</b><span>Quiz questions</span></div><div><b>01</b><span>Interactive lab</span></div></div>
 
-    <!-- WEBSITE HEADER -->
+<section class="section" id="overview"><header class="section-title"><p class="eyebrow">START HERE</p><h2>Understanding dynamic web designing</h2><p>Web designing brings together the structure, appearance and behaviour of a website.</p></header>
+<div class="grid three"><article class="card"><span class="icon">⌘</span><h3>HTML — Structure</h3><p>HTML describes page content using headings, paragraphs, images, tables and links.</p></article><article class="card"><span class="icon">◈</span><h3>CSS — Presentation</h3><p>CSS controls colours, typography, spacing, alignment and responsive layouts.</p></article><article class="card"><span class="icon">⚡</span><h3>JavaScript — Interaction</h3><p>JavaScript responds to events, validates input and updates page content.</p></article></div>
+<article class="panel"><h3>What makes a website dynamic?</h3><p>A dynamic website can respond to user actions, navigation, stored information or data from a server. Examples include search results, account dashboards, online forms and shopping carts. A static page generally displays prepared content until its files are changed.</p><div class="grid two"><div class="soft"><label>STATIC WEBSITE</label><h4>Prepared content</h4><p>Usually displays fixed information stored in page files.</p></div><div class="soft"><label>DYNAMIC WEBSITE</label><h4>Responsive content</h4><p>Can change according to user input, application logic or data.</p></div></div></article>
+<article class="panel"><h3>Learning outcomes</h3><ul><li>Explain HTML and the basic structure of a web document.</li><li>Use text, lists, tables, images and hyperlinks appropriately.</li><li>Understand website folders, file naming and page organisation.</li><li>Describe the Dreamweaver workspace and site-management process.</li><li>Build and test simple web page examples.</li></ul></article></section>
 
-    <header>
-        <h2>UNIT V</h2>
-
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#overview">Overview</a>
-            <a href="#html">HTML</a>
-            <a href="#elements">HTML Elements</a>
-            <a href="#demonstrations">Demonstrations</a>
-            <a href="#dreamweaver">Dreamweaver</a>
-            <a href="#practice">Practice</a>
-            <a href="#about">About</a>
-        </nav>
-    </header>
-
-
-    <!-- HOME SECTION -->
-
-    <section id="home">
-
-        <h1>Dynamic Web Designing</h1>
-
-        <p>
-            Welcome to Unit V: Dynamic Web Designing
-            with Dreamweaver.
-        </p>
-
-        <a href="#overview">
-            <button>Start Learning</button>
-        </a>
-
-    </section>
-
-
-    <!-- INTRODUCTION SECTION -->
-
-    <section id="overview">
-
-        <h2>Introduction to Web Designing</h2>
-
-        <p>
-            Web designing involves creating websites
-            using HTML, CSS and JavaScript.
-        </p>
-
-    </section>
-
-
-    <!-- HTML FUNDAMENTALS -->
-
-    <section id="html">
-
-        <h2>HTML Fundamentals</h2>
-
-        <p>
-            HTML stands for HyperText Markup Language.
-            It is used to create the structure of web pages.
-        </p>
-
-        <div class="lesson-card">
-
-            <h3>1. Introduction to HTML</h3>
-
-            <p>
-                HTML is the standard language used to create
-                web pages. It tells the browser how to display
-                headings, paragraphs, images, links and other content.
-            </p>
-
-        </div>
-
-        <div class="lesson-card">
-
-            <h3>2. Basic HTML Document Structure</h3>
-
-            <p>Every HTML document follows a basic structure:</p>
-
-            <pre><code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
+<section class="section tint" id="html"><header class="section-title"><p class="eyebrow">LESSON 01</p><h2>HTML fundamentals</h2><p>Learn how a web page is structured before adding content and design.</p></header><div class="lessons">
+<article class="lesson"><b>01</b><div><h3>Introduction to HTML</h3><p><strong>HTML</strong> stands for HyperText Markup Language. It is a markup language used to describe the structure and meaning of web content. HTML uses elements represented by tags; it is not, by itself, a programming language.</p><p>HTML provides structure, CSS provides presentation, and JavaScript adds behaviour and interaction.</p><pre><code>&lt;h1&gt;Welcome to my website&lt;/h1&gt;
+&lt;p&gt;This is my first web page.&lt;/p&gt;</code></pre></div></article>
+<article class="lesson"><b>02</b><div><h3>Websites and web pages</h3><p>A <strong>web page</strong> is a document viewed in a browser. A <strong>website</strong> is a collection of related pages and resources. The <strong>home page</strong> is the main entry page and is commonly named <code>index.html</code>. A URL identifies the location of a resource. A site structure organises pages such as Home, About, Lessons and Contact.</p><p>Websites may be static or dynamic. Static pages generally show prepared content; dynamic pages can respond to user input or data.</p></div></article>
+<article class="lesson"><b>03</b><div><h3>Basic HTML document structure</h3><p>The doctype identifies HTML5; the head stores page information; the body contains visible content.</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
 &lt;head&gt;
-    &lt;title&gt;My First Page&lt;/title&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;My First Page&lt;/title&gt;
 &lt;/head&gt;
 &lt;body&gt;
-    &lt;h1&gt;Welcome&lt;/h1&gt;
-    &lt;p&gt;This is my first web page.&lt;/p&gt;
+  &lt;h1&gt;Welcome&lt;/h1&gt;
+  &lt;p&gt;This is my web page.&lt;/p&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-
-        </div>
-
-        <div class="lesson-card">
-
-            <h3>3. HTML Tags and Elements</h3>
-
-            <p>
-                HTML tags are used to define different elements
-                on a web page.
-            </p>
-
-            <ul>
-                <li>&lt;h1&gt; - Creates a main heading.</li>
-                <li>&lt;p&gt; - Creates a paragraph.</li>
-                <li>&lt;br&gt; - Inserts a line break.</li>
-                <li>&lt;img&gt; - Displays an image.</li>
-                <li>&lt;a&gt; - Creates a hyperlink.</li>
-            </ul>
-
-        </div>
-
-        <div class="lesson-card">
-
-            <h3>4. HTML Attributes</h3>
-
-            <p>
-                Attributes provide additional information
-                about HTML elements.
-            </p>
-
-            <pre><code>&lt;img src="photo.jpg" alt="My Photo"&gt;
-
-&lt;a href="https://www.google.com"&gt;
-    Visit Google
-&lt;/a&gt;</code></pre>
-
-        </div>
-
-    </section>
-
-
-    <!-- HTML ELEMENTS -->
-
-    <section id="elements">
-
-        <h2>HTML Text Formatting, Tables, Images and Hyperlinks</h2>
-
-        <p>
-            HTML provides different elements for formatting text,
-            displaying information in tables, adding images and
-            creating links between web pages.
-        </p>
-
-        <div class="lesson-card">
-
-            <h3>1. HTML Text Formatting</h3>
-
-            <p>HTML provides tags for changing the appearance of text.</p>
-
-            <ul>
-                <li>&lt;b&gt; - Makes text bold.</li>
-                <li>&lt;strong&gt; - Indicates important text.</li>
-                <li>&lt;i&gt; - Displays italic text.</li>
-                <li>&lt;em&gt; - Emphasizes text.</li>
-                <li>&lt;u&gt; - Underlines text.</li>
-                <li>&lt;mark&gt; - Highlights text.</li>
-            </ul>
-
-            <h4>Practical Example</h4>
-
-            <pre><code>&lt;p&gt;This is &lt;b&gt;bold text&lt;/b&gt;.&lt;/p&gt;
-&lt;p&gt;This is &lt;i&gt;italic text&lt;/i&gt;.&lt;/p&gt;
-&lt;p&gt;This is &lt;u&gt;underlined text&lt;/u&gt;.&lt;/p&gt;
-&lt;p&gt;This is &lt;mark&gt;highlighted text&lt;/mark&gt;.&lt;/p&gt;</code></pre>
-
-        </div>
-
-        <div class="lesson-card">
-
-            <h3>2. Creating Tables in HTML</h3>
-
-            <p>HTML tables organize information into rows and columns.</p>
-
-            <ul>
-                <li>&lt;table&gt; - Creates a table.</li>
-                <li>&lt;tr&gt; - Creates a table row.</li>
-                <li>&lt;th&gt; - Creates a table heading.</li>
-                <li>&lt;td&gt; - Creates a table data cell.</li>
-            </ul>
-
-            <h4>Practical Example</h4>
-
-            <pre><code>&lt;table border="1"&gt;
-    &lt;tr&gt;
-        &lt;th&gt;Name&lt;/th&gt;
-        &lt;th&gt;Course&lt;/th&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-        &lt;td&gt;John&lt;/td&gt;
-        &lt;td&gt;Computer Science&lt;/td&gt;
-    &lt;/tr&gt;
-&lt;/table&gt;</code></pre>
-
-        </div>
-
-        <div class="lesson-card">
-
-            <h3>3. Adding Images to Web Pages</h3>
-
-            <p>
-                Images make websites attractive and help communicate
-                information visually.
-            </p>
-
-            <p>
-                The &lt;img&gt; tag displays an image. The src attribute
-                specifies its location, while alt describes the image.
-            </p>
-
-            <h4>Practical Example</h4>
-
-            <pre><code>&lt;img src="images/photo.jpg"
-     alt="My photograph"
-     width="300"&gt;</code></pre>
-
-        </div>
-
-        <div class="lesson-card">
-
-            <h3>4. Creating Hyperlinks</h3>
-
-            <p>
-                Hyperlinks allow visitors to move between web pages
-                and visit external websites.
-            </p>
-
-            <p>
-                The &lt;a&gt; tag creates a hyperlink, while href
-                specifies its destination.
-            </p>
-
-            <h4>Practical Example</h4>
-
-            <pre><code>&lt;a href="https://www.google.com"&gt;
-    Visit Google
-&lt;/a&gt;
-
-&lt;a href="index.html"&gt;
-    Return to Home Page
-&lt;/a&gt;</code></pre>
-
-        </div>
-
-    </section>
-
-
-    <!-- PRACTICAL HTML DEMONSTRATIONS -->
-
-    <section id="demonstrations">
-
-        <h2>Practical HTML Demonstrations</h2>
-
-        <p>
-            Explore how HTML elements appear when displayed
-            in a web browser.
-        </p>
-
-        <div class="lesson-card">
-
-            <h3>1. Text Formatting Demonstration</h3>
-
-            <p><b>This text is bold.</b></p>
-            <p><strong>This text is important.</strong></p>
-            <p><i>This text is italic.</i></p>
-            <p><u>This text is underlined.</u></p>
-            <p><mark>This text is highlighted.</mark></p>
-
-        </div>
-
-        <div class="lesson-card">
-
-            <h3>2. HTML Table Demonstration</h3>
-
-            <p>Example of a student information table:</p>
-
-            <table class="demo-table">
-
-                <tr>
-                    <th>Student Name</th>
-                    <th>Programme</th>
-                    <th>Semester</th>
-                </tr>
-
-                <tr>
-                    <td>John</td>
-                    <td>Computer Science</td>
-                    <td>VI</td>
-                </tr>
-
-                <tr>
-                    <td>Mary</td>
-                    <td>Information Technology</td>
-                    <td>IV</td>
-                </tr>
-
-            </table>
-
-        </div>
-
-        <div class="lesson-card">
-
-            <h3>3. HTML Image Demonstration</h3>
-
-            <p>
-                HTML can display images using the image tag.
-            </p>
-
-            <img
-                src="https://placehold.co/400x200?text=HTML+Image+Example"
-                alt="HTML image demonstration"
-                class="demo-image"
-            >
-
-        </div>
-
-        <div class="lesson-card">
-
-            <h3>4. HTML Hyperlink Demonstration</h3>
-
-            <p>
-                Click the link below to visit an external website.
-            </p>
-
-            <a href="https://www.google.com" target="_blank" rel="noopener noreferrer">
-                Visit Google
-            </a>
-
-        </div>
-
-    </section>
-
-
-    <!-- DREAMWEAVER SECTION -->
-
-    <section id="dreamweaver">
-
-        <h2>Adobe Dreamweaver</h2>
-
-        <p>
-            Adobe Dreamweaver is a professional web authoring
-            tool used to design, develop and manage websites.
-        </p>
-
-        <div class="lesson-card">
-
-            <h3>1. Introduction to Dreamweaver</h3>
-
-            <p>
-                Dreamweaver is an application that helps web
-                designers create and edit websites. It supports
-                HTML, CSS and JavaScript.
-            </p>
-
-        </div>
-
-        <div class="lesson-card">
-
-            <h3>2. Dreamweaver Working Environment</h3>
-
-            <p>
-                The working environment contains different
-                panels and tools that help developers manage
-                website projects.
-            </p>
-
-            <ul>
-                <li>Document Window</li>
-                <li>Insert Panel</li>
-                <li>Files Panel</li>
-                <li>Properties Panel</li>
-                <li>Toolbar</li>
-            </ul>
-
-        </div>
-
-        <div class="lesson-card">
-
-            <h3>3. Different Viewing Modes</h3>
-
-            <ul>
-                <li><b>Code View:</b> Displays the HTML and CSS code.</li>
-                <li><b>Design View:</b> Displays the visual page layout.</li>
-                <li><b>Split View:</b> Shows code and visual layout together.</li>
-            </ul>
-
-        </div>
-
-        <div class="lesson-card">
-
-            <h3>4. Creating and Saving Web Pages</h3>
-
-            <p>
-                A developer can create a new HTML document,
-                write the required code and save it with an
-                .html file extension.
-            </p>
-
-        </div>
-
-        <div class="lesson-card">
-
-            <h3>5. Managing Website Files</h3>
-
-            <p>
-                Website files should be properly organized
-                into folders to make them easy to locate
-                and maintain.
-            </p>
-
-            <pre><code>My Website/
-    index.html
-    styles.css
-    script.js
-    images/
-        photo.jpg</code></pre>
-
-        </div>
-
-    </section>
-
-
-  <!-- PRACTICE QUIZ -->
-
-<section id="practice">
-
-    <h2>Test Your Knowledge</h2>
-
-    <p>
-        Answer the following questions about HTML
-        and Web Designing.
-    </p>
-
-    <!-- STUDENT NAME FOR CERTIFICATE -->
-    <div class="student-name">
-        <label for="studentName">Enter Your Full Name:</label>
-        <input
-            type="text"
-            id="studentName"
-            placeholder="Enter your full name"
-            autocomplete="name"
-        >
-    </div>
-
-<div class="quiz-progress">
-    <div id="quizProgressBar" class="quiz-progress-bar"></div>
+&lt;/html&gt;</code></pre><p><code>&lt;html&gt;</code> is the root element; <code>&lt;head&gt;</code> contains metadata and linked resources; <code>&lt;title&gt;</code> sets the browser-tab title; <code>&lt;body&gt;</code> contains displayed content. Elements should be nested and closed correctly. The DOM represents the document as a tree of elements.</p></div></article>
+<article class="lesson"><b>04</b><div><h3>HTML tags and elements</h3><p>Most elements have an opening tag, content and a closing tag. Together these form an element.</p><pre><code>&lt;p&gt;This is a paragraph.&lt;/p&gt;
+&lt;h2&gt;A section heading&lt;/h2&gt;
+&lt;strong&gt;Important information&lt;/strong&gt;</code></pre><p>Void elements do not have closing tags, for example <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code> and <code>&lt;hr&gt;</code>. Elements can be nested, but must be closed in the correct order.</p></div></article>
+<article class="lesson"><b>05</b><div><h3>HTML attributes</h3><p>Attributes provide additional information about an element. They are written in the opening tag as a name and value.</p><pre><code>&lt;a href="https://www.example.com"&gt;Visit Example&lt;/a&gt;
+&lt;img src="images/photo.jpg" alt="A landscape" width="400"&gt;</code></pre><dl class="definitions"><dt>href</dt><dd>Specifies the destination of a hyperlink.</dd><dt>src</dt><dd>Specifies the location of an image or resource.</dd><dt>alt</dt><dd>Provides alternative text describing an image.</dd><dt>width / height</dt><dd>Specify an element's dimensions.</dd><dt>id</dt><dd>Gives an element a unique identifier in the document.</dd><dt>class</dt><dd>Groups elements for styling and scripting.</dd><dt>title</dt><dd>Provides additional advisory information.</dd></dl><p>Quote attribute values, use meaningful values and avoid duplicate IDs on one page.</p></div></article>
+</div></section>
+
+<section class="section" id="elements"><header class="section-title"><p class="eyebrow">LESSON 02</p><h2>HTML elements and page content</h2><p>Choose the right element for the meaning of the content.</p></header><div class="grid two">
+<article class="card"><small>06</small><h3>Text formatting and headings</h3><p>Headings range from <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>. Use a logical hierarchy: a main page heading, major section headings and subsections. Do not choose a heading simply for its visual size.</p><pre><code>&lt;h1&gt;Web Design&lt;/h1&gt;
+&lt;h2&gt;HTML Basics&lt;/h2&gt;
+&lt;h3&gt;Text Elements&lt;/h3&gt;
+&lt;p&gt;HTML organises page content.&lt;/p&gt;</code></pre></article>
+<article class="card"><small>07</small><h3>Logical and physical formatting</h3><p>Physical or presentational tags include <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code> and <code>&lt;u&gt;</code>. Logical or semantic elements communicate meaning.</p><pre><code>&lt;strong&gt;Important&lt;/strong&gt;
+&lt;em&gt;Emphasised text&lt;/em&gt;
+&lt;cite&gt;A cited work&lt;/cite&gt;
+&lt;code&gt;print("Hello")&lt;/code&gt;
+&lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;</code></pre><p>Prefer semantic tags when their meaning is intended. CSS should control most visual presentation. The old <code>&lt;font&gt;</code> element is obsolete in modern HTML.</p></article>
+<article class="card"><small>08</small><h3>Paragraphs and line breaks</h3><p><code>&lt;p&gt;</code> represents a paragraph. <code>&lt;br&gt;</code> creates a line break within text, such as an address or poem. Use paragraphs for separate thoughts and line breaks sparingly.</p><pre><code>&lt;p&gt;First paragraph.&lt;/p&gt;
+&lt;p&gt;Second paragraph.&lt;/p&gt;
+&lt;p&gt;DMI Campus&lt;br&gt;Blantyre, Malawi&lt;/p&gt;</code></pre><p>Use CSS margins and line-height to control spacing and readability.</p></article>
+<article class="card"><small>09</small><h3>Lists</h3><p>Ordered lists use <code>&lt;ol&gt;</code>, unordered lists use <code>&lt;ul&gt;</code>, and description lists use <code>&lt;dl&gt;</code> with <code>&lt;dt&gt;</code> and <code>&lt;dd&gt;</code>. List items use <code>&lt;li&gt;</code>.</p><pre><code>&lt;ul&gt;&lt;li&gt;HTML&lt;/li&gt;&lt;li&gt;CSS&lt;/li&gt;&lt;/ul&gt;
+&lt;ol&gt;&lt;li&gt;Plan&lt;/li&gt;&lt;li&gt;Build&lt;/li&gt;&lt;/ol&gt;
+&lt;dl&gt;&lt;dt&gt;HTML&lt;/dt&gt;&lt;dd&gt;Markup language&lt;/dd&gt;&lt;/dl&gt;</code></pre><p>Lists can be nested. CSS can change markers and spacing. Menus are often built using lists.</p></article>
+<article class="card"><small>10</small><h3>Tables</h3><p>Tables organise related data into rows and columns. Use <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code> and <code>&lt;td&gt;</code>. A caption describes the table. Header cells identify columns or rows.</p><pre><code>&lt;table&gt;
+ &lt;caption&gt;Student results&lt;/caption&gt;
+ &lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Mark&lt;/th&gt;&lt;/tr&gt;
+ &lt;tr&gt;&lt;td&gt;Ada&lt;/td&gt;&lt;td&gt;85&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre><p><code>rowspan</code> and <code>colspan</code> allow cells to span rows or columns. Use tables for data, not page layout; CSS handles layout.</p></article>
+<article class="card"><small>11</small><h3>Images</h3><p>The <code>&lt;img&gt;</code> element embeds an image. <code>src</code> points to the file and <code>alt</code> provides alternative text. Width and height set dimensions. JPEG/JPG suits photographs, PNG supports transparency and GIF supports simple animation. Optimise image files to improve page speed.</p><pre><code>&lt;img src="images/campus.jpg"
+ alt="University campus" width="500" height="300"&gt;</code></pre></article>
+<article class="card"><small>12</small><h3>Hyperlinks and link states</h3><p>The anchor element <code>&lt;a&gt;</code> creates a hyperlink. Use an absolute URL for another website and a relative URL for a file in your site. Link text should describe its destination.</p><pre><code>&lt;a href="https://www.example.com"&gt;Visit Example&lt;/a&gt;
+&lt;a href="contact.html"&gt;Contact us&lt;/a&gt;
+&lt;a href="#tables"&gt;Jump to tables&lt;/a&gt;</code></pre><p>CSS can style unvisited, visited, hover and focus states. For <code>target="_blank"</code>, use <code>rel="noopener noreferrer"</code>.</p></article>
+<article class="card"><small>13</small><h3>Linking to user files and email</h3><p>Relative links point to files within the site. A same-folder file uses its filename; a subfolder uses its folder name; <code>../</code> moves up one folder.</p><pre><code>&lt;a href="documents/guide.pdf"&gt;Read guide&lt;/a&gt;
+&lt;a href="../index.html"&gt;Home page&lt;/a&gt;
+&lt;a href="mailto:info@example.com?subject=Enquiry"&gt;Email us&lt;/a&gt;</code></pre><p>A mailto link opens the visitor's configured email application. Test links. Public email addresses may attract spam; a contact form may be preferable.</p></article>
+<article class="card"><small>14</small><h3>Changing images into links</h3><p>Place an image inside an anchor to make it clickable. If the image is the link's only content, its alternative text should describe the link's purpose.</p><pre><code>&lt;a href="index.html"&gt;
+ &lt;img src="images/logo.png" alt="Return home"&gt;
+&lt;/a&gt;</code></pre><p>Make it clear that the image is clickable and provide an accessible name.</p></article>
+<article class="card"><small>15</small><h3>Creating divisions and semantic regions</h3><p><code>&lt;div&gt;</code> is a generic container for grouping content. Use meaningful classes or IDs. Semantic regions include <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code> and <code>&lt;footer&gt;</code>.</p><pre><code>&lt;div class="lesson-panel"&gt;
+ &lt;h2&gt;HTML Lessons&lt;/h2&gt;
+ &lt;p&gt;Lesson content goes here.&lt;/p&gt;
+&lt;/div&gt;</code></pre><p>CSS can arrange containers into headers, menus, content areas, sidebars and footers.</p></article>
+</div></section>
+
+<section class="section tint" id="dreamweaver"><header class="section-title"><p class="eyebrow">LESSON 03</p><h2>Working with Adobe Dreamweaver</h2><p>Tools for creating, editing, previewing and managing website files.</p></header>
+<article class="panel"><h3>Dreamweaver environment and panels</h3><p>The workspace is the environment in which a designer works. Its arrangement can vary by version and selected workspace.</p><div class="table-scroll"><table><thead><tr><th>Area / panel</th><th>Purpose</th></tr></thead><tbody><tr><th>Document window</th><td>Displays the page being edited.</td></tr><tr><th>Code view</th><td>Shows and edits HTML, CSS and other code.</td></tr><tr><th>Design / Live view</th><td>Provides a visual or browser-like view of a page.</td></tr><tr><th>Split view</th><td>Shows code and visual view together where supported.</td></tr><tr><th>Insert panel</th><td>Provides items that can be inserted into a page.</td></tr><tr><th>Properties panel</th><td>Displays properties relevant to a selected element.</td></tr><tr><th>Files panel</th><td>Displays and manages site files and folders.</td></tr><tr><th>CSS Designer / inspectors</th><td>Help create, inspect and manage CSS and element properties.</td></tr><tr><th>Menus, toolbars, workspaces</th><td>Provide commands and control panel arrangements.</td></tr></tbody></table></div></article>
+<div class="grid two">
+<article class="card"><small>16</small><h3>Creating a site profile</h3><ol><li>Open Site and choose New Site.</li><li>Enter a meaningful site name.</li><li>Select the local root folder.</li><li>Organise resources such as images in subfolders.</li><li>Enter remote-server details only when publishing to a configured server.</li><li>Save the site definition.</li></ol><p>Use relative links within the site so it can be moved and published more easily.</p></article>
+<article class="card"><small>17</small><h3>Importance of a site profile</h3><p>A site definition helps Dreamweaver understand relationships between pages and assets. It supports link management and site-wide tasks.</p><ul><li>Update links when files move.</li><li>Manage assets, templates and library items.</li><li>Find and replace content across files.</li><li>Use cloaking to exclude selected files from certain site operations.</li><li>Support check-in/check-out workflows where configured.</li><li>Synchronise local and remote files.</li></ul></article>
+<article class="card"><small>18</small><h3>Organising files and folders</h3><p>A clear root folder keeps a website organised. For example:</p><pre><code>MyWebsite/
+├── index.html
+├── about.html
+├── styles/styles.css
+├── scripts/script.js
+├── images/
+├── documents/
+└── media/</code></pre><p>Keep related resources together and use the Files panel to manage the site.</p></article>
+<article class="card"><small>19</small><h3>Folder and file naming rules</h3><ul><li>Use lowercase names where possible.</li><li>Avoid spaces; use hyphens or underscores.</li><li>Choose short, meaningful names.</li><li>Avoid unnecessary special characters.</li><li>Keep correct extensions such as .html, .css, .js or .jpg.</li><li>Use <code>index.html</code> for the main home page where appropriate.</li></ul></article>
+<article class="card"><small>20</small><h3>Creating folders and page files</h3><p>In the Files panel, use New Folder or New File. Create the home page in the root folder and place supporting pages and assets in suitable folders. A starter template can provide a beginning structure.</p></article>
+<article class="card"><small>21</small><h3>Opening a file for editing</h3><p>Double-click a file in the Files panel to open it in the document window. Use document tabs to switch files. An asterisk may indicate unsaved changes. Save with Ctrl+S, use Save All for multiple documents and Ctrl+Z to undo.</p></article>
+<article class="card"><small>22</small><h3>Titling web pages</h3><p>A page title appears in the browser tab and can be used in bookmarks and search results. Set it in the Document Title field or the HTML <code>&lt;title&gt;</code> element. Give each page a unique, descriptive title.</p><pre><code>&lt;head&gt;
+ &lt;title&gt;About Our Website&lt;/title&gt;
+&lt;/head&gt;</code></pre></article>
+<article class="card"><small>23</small><h3>Inserting images in Dreamweaver</h3><p>Use Insert → Image or write the image element in Code view. Choose an image from the site's image folder, confirm its relative path, add meaningful alternative text and optimise the image. CSS can control alignment and responsive sizing.</p></article>
 </div>
-
-<p id="quizProgressText">
-    Progress: 0 / 10 questions answered
-</p>
-    <div class="lesson-card">
-        <h3>Question 1</h3>
-        <p>What does HTML stand for?</p>
-        <button onclick="checkAnswer(1, 'a')">A. HyperText Markup Language</button>
-        <button onclick="checkAnswer(1, 'b')">B. HighText Machine Language</button>
-        <p id="result1"></p>
-<p id="explanation1"></p>
-    </div>
-
-    <div class="lesson-card">
-        <h3>Question 2</h3>
-        <p>Which HTML tag is used to create a paragraph?</p>
-        <button onclick="checkAnswer(2, 'a')">A. &lt;h1&gt;</button>
-        <button onclick="checkAnswer(2, 'b')">B. &lt;p&gt;</button>
-        <p id="result2"></p>
-        <p id="explanation2"></p>
-    </div>
-
-    <div class="lesson-card">
-        <h3>Question 3</h3>
-        <p>Which HTML tag is used to insert an image?</p>
-        <button onclick="checkAnswer(3, 'a')">A. &lt;img&gt;</button>
-        <button onclick="checkAnswer(3, 'b')">B. &lt;table&gt;</button>
-        <p id="result3"></p>
-        <p id="explanation3"></p>
-    </div>
-
-    <div class="lesson-card">
-        <h3>Question 4</h3>
-        <p>Which tag creates a hyperlink?</p>
-        <button onclick="checkAnswer(4, 'a')">A. &lt;a&gt;</button>
-        <button onclick="checkAnswer(4, 'b')">B. &lt;div&gt;</button>
-        <p id="result4"></p>
-        <p id="explanation4"></p>
-    </div>
-
-    <div class="lesson-card">
-        <h3>Question 5</h3>
-        <p>What is the main purpose of CSS?</p>
-        <button onclick="checkAnswer(5, 'a')">A. To style web pages</button>
-        <button onclick="checkAnswer(5, 'b')">B. To store information</button>
-        <p id="result5"></p>
-        <p id="explanation5"></p>
-    </div>
-
-    <div class="lesson-card">
-        <h3>Question 6</h3>
-        <p>Which HTML tag creates a table row?</p>
-        <button onclick="checkAnswer(6, 'a')">A. &lt;td&gt;</button>
-        <button onclick="checkAnswer(6, 'b')">B. &lt;tr&gt;</button>
-        <p id="result6"></p>
-        <p id="explanation6"></p>
-    </div>
-
-    <div class="lesson-card">
-        <h3>Question 7</h3>
-        <p>Which language makes web pages interactive?</p>
-        <button onclick="checkAnswer(7, 'a')">A. JavaScript</button>
-        <button onclick="checkAnswer(7, 'b')">B. HTML</button>
-        <p id="result7"></p>
-        <p id="explanation7"></p>
-    </div>
-
-    <div class="lesson-card">
-        <h3>Question 8</h3>
-        <p>Which attribute specifies a hyperlink destination?</p>
-        <button onclick="checkAnswer(8, 'a')">A. src</button>
-        <button onclick="checkAnswer(8, 'b')">B. href</button>
-        <p id="result8"></p>
-        <p id="explanation8"></p>
-    </div>
-
-    <div class="lesson-card">
-        <h3>Question 9</h3>
-        <p>What is Adobe Dreamweaver used for?</p>
-        <button onclick="checkAnswer(9, 'a')">A. Designing websites</button>
-        <button onclick="checkAnswer(9, 'b')">B. Playing music</button>
-        <p id="result9"></p>
-        <p id="explanation9"></p>
-    </div>
-
-    <div class="lesson-card">
-        <h3>Question 10</h3>
-        <p>Which tag represents the largest HTML heading by default?</p>
-        <button onclick="checkAnswer(10, 'a')">A. &lt;h1&gt;</button>
-        <button onclick="checkAnswer(10, 'b')">B. &lt;h6&gt;</button>
-        <p id="result10"></p>
-        <p id="explanation10"></p>
-    </div>
-
-    <h3 id="quizScore"></h3>
-<button onclick="restartQuiz()">Restart Quiz</button>
-
-    <!-- CERTIFICATE OF COMPLETION -->
-    <div id="certificateArea" class="certificate-area" style="display: none;">
-        <div class="certificate">
-            <h2>Certificate of Completion</h2>
-            <p class="certificate-subtitle">This certificate is proudly presented to</p>
-            <h1 id="certificateName"></h1>
-            <p>For successfully completing the Unit V - Dynamic Web Designing Quiz.</p>
-            <h3 id="certificateScore"></h3>
-            <p id="certificateDate"></p>
-            <p class="certificate-award">Congratulations on your achievement!</p>
-        </div>
-        <button type="button" onclick="window.print()">Print Certificate</button>
-    </div>
+<article class="panel"><small>24–25</small><h3>Linking images and adding an email link</h3><p>To turn an image into a link, place <code>&lt;img&gt;</code> inside <code>&lt;a&gt;</code>. To create an email link, use <code>mailto:</code>, optionally including a subject. Use meaningful link text and test the result in a browser. A mail link depends on the visitor having an email application configured.</p><pre><code>&lt;a href="contact.html"&gt;
+ &lt;img src="images/contact.png" alt="Open contact page"&gt;
+&lt;/a&gt;
+&lt;a href="mailto:info@example.com?subject=Enquiry"&gt;Email us&lt;/a&gt;</code></pre></article>
 </section>
 
+<section class="section" id="demonstrations"><header class="section-title"><p class="eyebrow">LEARN BY DOING</p><h2>Practical demonstrations</h2><p>Examples of common HTML elements as they appear in a browser.</p></header>
+<div class="grid two"><article class="card"><h3>Text formatting</h3><div class="demo"><h4>Welcome to HTML</h4><p>This is a <strong>strong</strong> word, an <em>emphasised</em> word and a <mark>highlighted</mark> word.</p><p><u>Underlined text</u> and <code>inline code</code>.</p></div></article>
+<article class="card"><h3>Student information table</h3><div class="demo table-scroll"><table><caption>Sample student records</caption><tr><th>Student</th><th>Programme</th><th>Level</th></tr><tr><td>Ada</td><td>Computer Science</td><td>Year 2</td></tr><tr><td>Peter</td><td>Information Systems</td><td>Year 3</td></tr></table></div></article>
+<article class="card"><h3>Image example</h3><div class="landscape" role="img" aria-label="Illustration of hills, sun and river"><i></i><b></b><em></em></div><p class="muted">A decorative CSS illustration. Real pages should use an image file and meaningful alt text.</p></article>
+<article class="card"><h3>Hyperlinks</h3><div class="demo"><p><a href="https://www.google.com" target="_blank" rel="noopener noreferrer">Visit Google ↗</a></p><p><a href="#practice">Go to the practice quiz</a></p><p><a href="mailto:info@example.com?subject=Website%20Enquiry">Send an email</a></p></div></article></div></section>
 
-    <!-- ABOUT SECTION -->
+<section class="section tint" id="lab"><header class="section-title"><p class="eyebrow">INTERACTIVE LAB</p><h2>Try your own HTML</h2><p>Edit the example and run it to see how a browser displays your code.</p></header><div class="lab">
+<div class="editor"><div class="bar">● ● ● <span>index.html</span><button id="resetEditor">Reset example ↺</button></div><label class="sr-only" for="htmlEditor">HTML code editor</label><textarea id="htmlEditor" spellcheck="false">&lt;h1&gt;Hello, web designer!&lt;/h1&gt;
+&lt;p&gt;I am learning HTML in Unit V.&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;Structure&lt;/li&gt;
+  &lt;li&gt;Content&lt;/li&gt;
+  &lt;li&gt;Links&lt;/li&gt;
+&lt;/ul&gt;</textarea><button class="btn primary" id="runPreview">Run preview ▶</button></div>
+<div class="preview"><div class="preview-bar">Browser preview <span>● LIVE PREVIEW</span></div><iframe id="htmlPreview" title="HTML output preview" sandbox=""></iframe></div></div><p class="muted center">The preview runs in a sandboxed frame. Do not enter sensitive information into code examples.</p></section>
 
-    <section id="about">
+<section class="section" id="practice"><header class="section-title"><p class="eyebrow">CHECK YOUR UNDERSTANDING</p><h2>Unit V practice quiz</h2><p>Answer all ten questions. Each question can be answered once. A score of 70% qualifies for a certificate.</p></header>
+<div class="quiz"><div class="quiz-head"><span>10 QUESTIONS • PASS MARK 70%</span><strong id="quizProgressText">0 / 10 answered</strong></div><div class="track" id="quizProgress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span id="quizProgressBar"></span></div><h3 id="quizScore">Your Score: 0 / 10</h3>
 
-        <h2>About This Website</h2>
+<!-- STUDENT NAME ENTRY: THIS IS ABOVE QUESTION 1 -->
+<div class="student-entry">
+<label for="studentName">Student Full Name</label>
+<input id="studentName" type="text" placeholder="Enter your full name before starting" autocomplete="name" required>
+<p>Your name will appear on your certificate.</p>
+</div>
 
-        <div class="lesson-card">
+<div id="quizQuestions">
+<article class="question" data-question="1"><h4>01. What does HTML stand for?</h4><div class="answers"><button onclick="checkAnswer(1,'a',this)">A. HyperText Markup Language</button><button onclick="checkAnswer(1,'b',this)">B. HighText Machine Language</button><button onclick="checkAnswer(1,'c',this)">C. Hyperlink Text Management Language</button><button onclick="checkAnswer(1,'d',this)">D. Home Tool Markup Language</button></div><p id="result1" class="feedback" aria-live="polite"></p></article>
+<article class="question" data-question="2"><h4>02. Which element is used for a paragraph?</h4><div class="answers"><button onclick="checkAnswer(2,'a',this)">A. &lt;h1&gt;</button><button onclick="checkAnswer(2,'b',this)">B. &lt;p&gt;</button><button onclick="checkAnswer(2,'c',this)">C. &lt;img&gt;</button><button onclick="checkAnswer(2,'d',this)">D. &lt;table&gt;</button></div><p id="result2" class="feedback" aria-live="polite"></p></article>
+<article class="question" data-question="3"><h4>03. Which element inserts an image?</h4><div class="answers"><button onclick="checkAnswer(3,'a',this)">A. &lt;picturetext&gt;</button><button onclick="checkAnswer(3,'b',this)">B. &lt;image&gt;</button><button onclick="checkAnswer(3,'c',this)">C. &lt;img&gt;</button><button onclick="checkAnswer(3,'d',this)">D. &lt;src&gt;</button></div><p id="result3" class="feedback" aria-live="polite"></p></article>
+<article class="question" data-question="4"><h4>04. Which element creates a hyperlink?</h4><div class="answers"><button onclick="checkAnswer(4,'a',this)">A. &lt;a&gt;</button><button onclick="checkAnswer(4,'b',this)">B. &lt;linktext&gt;</button><button onclick="checkAnswer(4,'c',this)">C. &lt;href&gt;</button><button onclick="checkAnswer(4,'d',this)">D. &lt;url&gt;</button></div><p id="result4" class="feedback" aria-live="polite"></p></article>
+<article class="question" data-question="5"><h4>05. Which technology is mainly used to style a web page?</h4><div class="answers"><button onclick="checkAnswer(5,'a',this)">A. HTML</button><button onclick="checkAnswer(5,'b',this)">B. CSS</button><button onclick="checkAnswer(5,'c',this)">C. SQL</button><button onclick="checkAnswer(5,'d',this)">D. FTP</button></div><p id="result5" class="feedback" aria-live="polite"></p></article>
+<article class="question" data-question="6"><h4>06. Which table element represents a table row?</h4><div class="answers"><button onclick="checkAnswer(6,'a',this)">A. &lt;td&gt;</button><button onclick="checkAnswer(6,'b',this)">B. &lt;tr&gt;</button><button onclick="checkAnswer(6,'c',this)">C. &lt;th&gt;</button><button onclick="checkAnswer(6,'d',this)">D. &lt;tabledata&gt;</button></div><p id="result6" class="feedback" aria-live="polite"></p></article>
+<article class="question" data-question="7"><h4>07. Which technology adds behaviour and interaction?</h4><div class="answers"><button onclick="checkAnswer(7,'a',this)">A. JavaScript</button><button onclick="checkAnswer(7,'b',this)">B. JPEG</button><button onclick="checkAnswer(7,'c',this)">C. HTML only</button><button onclick="checkAnswer(7,'d',this)">D. PNG</button></div><p id="result7" class="feedback" aria-live="polite"></p></article>
+<article class="question" data-question="8"><h4>08. Which attribute specifies a hyperlink destination?</h4><div class="answers"><button onclick="checkAnswer(8,'a',this)">A. src</button><button onclick="checkAnswer(8,'b',this)">B. href</button><button onclick="checkAnswer(8,'c',this)">C. alt</button><button onclick="checkAnswer(8,'d',this)">D. width</button></div><p id="result8" class="feedback" aria-live="polite"></p></article>
+<article class="question" data-question="9"><h4>09. Which application supports visual website design and site management?</h4><div class="answers"><button onclick="checkAnswer(9,'a',this)">A. Adobe Dreamweaver</button><button onclick="checkAnswer(9,'b',this)">B. Calculator</button><button onclick="checkAnswer(9,'c',this)">C. Media Player</button><button onclick="checkAnswer(9,'d',this)">D. Notepad as an image editor</button></div><p id="result9" class="feedback" aria-live="polite"></p></article>
+<article class="question" data-question="10"><h4>10. Which is the highest-level heading element?</h4><div class="answers"><button onclick="checkAnswer(10,'a',this)">A. &lt;h1&gt;</button><button onclick="checkAnswer(10,'b',this)">B. &lt;h6&gt;</button><button onclick="checkAnswer(10,'c',this)">C. &lt;head&gt;</button><button onclick="checkAnswer(10,'d',this)">D. &lt;header&gt;</button></div><p id="result10" class="feedback" aria-live="polite"></p></article>
+</div>
 
-            <p>
-                This website was developed as an educational
-                project for Unit V: Dynamic Web Designing.
-            </p>
+<div class="quiz-actions">
+<button class="btn outline-dark" id="restartQuiz">Restart quiz ↺</button>
+</div>
 
-            <p>
-                It provides learning materials and practical
-                demonstrations of HTML, CSS, JavaScript
-                and Adobe Dreamweaver.
-            </p>
+<div id="certificate" class="certificate" hidden><div class="cert-inner"><p class="eyebrow">CERTIFICATE OF ACHIEVEMENT</p><h2>Well done!</h2><p>This certificate is proudly presented to</p><h3 id="certificateName"></h3><p>for successfully completing the Unit V Dynamic Web Designing Practice Quiz.</p><div class="cert-stats"><span>Score<strong id="certificateScore"></strong></span><span>Result<strong>Passed</strong></span><span>Date<strong id="certificateDate"></strong></span></div><p>UNIT V • DYNAMIC WEB DESIGNING</p><button class="btn primary no-print" id="printCertificate">Print certificate</button></div></div><p id="quizMessage" class="muted" aria-live="polite">Answer all ten questions to see your final result.</p></div></section>
 
-            <h3>Learning Objectives</h3>
-
-            <ul>
-                <li>Understand the fundamentals of HTML.</li>
-                <li>Learn how to format web pages using CSS.</li>
-                <li>Understand the role of JavaScript.</li>
-                <li>Explore Adobe Dreamweaver.</li>
-                <li>Develop basic interactive websites.</li>
-            </ul>
-
-        </div>
-
-    </section>
-
-
-    <!-- WEBSITE FOOTER -->
-
-    <footer>
-
-        <p>Unit V - Dynamic Web Designing</p>
-
-        <p>DMI St. John the Baptist University</p>
-
-        <p>Educational Website Project</p>
-
-        <p>&copy; 2026 All Rights Reserved.</p>
-
-    </footer>
-
-
-    <!-- CONNECT JAVASCRIPT -->
-
-    <script src="script.js"></script>
-
-</body>
-
-</html>
+<section class="section tint" id="about"><header class="section-title"><p class="eyebrow">ABOUT THIS RESOURCE</p><h2>Learning through practice</h2><p>This educational website supports the study of Unit V: Dynamic Web Designing.</p></header><article class="about"><div><h3>Build your web-design foundation</h3><p>Work through the lessons, study the code examples, try the interactive editor and complete the quiz. Practise by creating your own pages and testing them in a browser.</p></div><div class="seal"><span>UNIT</span><b>V</b><span>WEB DESIGN</span></div></article></section>
+</main>
+<footer><div><b>UNIT V • DYNAMIC WEB DESIGNING</b><p>An interactive educational resource for learning web-design fundamentals.</p></div><p>DMI St. John the Baptist University • Blantyre Campus<br>© <span id="currentYear">2026</span> Unit V Learning Resource</p></footer>
+<button id="backToTop" aria-label="Back to top">↑</button><script src="script.js"></script>
+</body></html>

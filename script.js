@@ -1,11 +1,19 @@
-// HTML PRACTICE QUIZ
+// ============================================
+// UNIT V - DYNAMIC WEB DESIGNING
+// COMPLETE INTERACTIVE JAVASCRIPT
+// ============================================
+
+
+// ============================================
+// 1. QUIZ ANSWERS
+// ============================================
 
 const correctAnswers = {
     1: "a",
     2: "b",
-    3: "a",
+    3: "c",
     4: "a",
-    5: "a",
+    5: "b",
     6: "b",
     7: "a",
     8: "b",
@@ -13,193 +21,701 @@ const correctAnswers = {
     10: "a"
 };
 
+
 const explanations = {
-    1: "HTML stands for HyperText Markup Language. It is used to structure web pages.",
-    2: "The <p> tag is used to create paragraphs in HTML.",
-    3: "The <img> tag is used to display images on a web page.",
-    4: "The <a> tag creates hyperlinks to other web pages.",
-    5: "CSS is used to style web pages and control their appearance.",
-    6: "The <tr> tag defines a row in an HTML table.",
-    7: "JavaScript adds interactivity and dynamic behaviour to web pages.",
+    1: "HTML stands for HyperText Markup Language. It structures web pages.",
+
+    2: "The <p> element is used to create paragraphs.",
+
+    3: "The <img> element is used to insert images into web pages.",
+
+    4: "The <a> element creates hyperlinks.",
+
+    5: "CSS controls the appearance and presentation of web pages.",
+
+    6: "The <tr> element defines a row in an HTML table.",
+
+    7: "JavaScript adds behaviour and interactivity to web pages.",
+
     8: "The href attribute specifies the destination of a hyperlink.",
-    9: "Adobe Dreamweaver is software used to create and manage websites.",
-    10: "The <h1> tag represents the highest-level heading in HTML."
+
+    9: "Adobe Dreamweaver supports website design and site management.",
+
+    10: "The <h1> element represents the highest-level heading."
 };
 
+
+// ============================================
+// 2. QUIZ VARIABLES
+// ============================================
+
 let score = 0;
+
 let answeredQuestions = [];
 
-function checkAnswer(question, answer) {
+const totalQuestions = 10;
+
+const PASS_MARK = 70;
+
+
+// ============================================
+// 3. GET HTML ELEMENTS
+// ============================================
+
+function getElement(id) {
+    return document.getElementById(id);
+}
+
+
+// ============================================
+// 4. UPDATE SCORE AND PROGRESS
+// ============================================
+
+function updateQuizProgress() {
+
+    const progress =
+        (answeredQuestions.length / totalQuestions) * 100;
+
+    const percentage =
+        Math.round((score / totalQuestions) * 100);
+
+    const progressBar = getElement("quizProgressBar");
+
+    const progressText = getElement("quizProgressText");
+
+    const progressContainer = getElement("quizProgress");
+
+    const quizScore = getElement("quizScore");
+
+    if (progressBar) {
+        progressBar.style.width = progress + "%";
+    }
+
+    if (progressText) {
+        progressText.textContent =
+            answeredQuestions.length +
+            " / " +
+            totalQuestions +
+            " questions answered";
+    }
+
+    if (progressContainer) {
+        progressContainer.setAttribute(
+            "aria-valuenow",
+            answeredQuestions.length
+        );
+    }
+
+    if (quizScore) {
+        quizScore.textContent =
+            "Your Score: " +
+            score +
+            " / " +
+            totalQuestions +
+            " (" +
+            percentage +
+            "%)";
+    }
+}
+
+
+// ============================================
+// 5. CHECK ANSWERS
+// ============================================
+
+function checkAnswer(question, answer, selectedButton) {
+
+    // Require the student's full name before starting the quiz.
+    const studentNameInput = getElement("studentName");
+
+    if (!studentNameInput || !studentNameInput.value.trim()) {
+        alert("Please enter your full name above the questions before starting the quiz.");
+        if (studentNameInput) {
+            studentNameInput.focus();
+            studentNameInput.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        }
+        return;
+    }
+
+    // Prevent answering twice.
 
     if (answeredQuestions.includes(question)) {
         return;
     }
 
-    answeredQuestions.push(question);
-
-    // DISPLAY EXPLANATION
-
-    document.getElementById("explanation" + question).textContent =
-        explanations[question];
-
-    // UPDATE PROGRESS
-
-    const progress = (answeredQuestions.length / 10) * 100;
-
-    document.getElementById("quizProgressBar").style.width =
-        progress + "%";
-
-    document.getElementById("quizProgressText").textContent =
-        "Progress: " + answeredQuestions.length + " / 10 questions answered";
-
-    const result = document.getElementById("result" + question);
-
-    if (answer === correctAnswers[question]) {
-
-        score++;
-
-        result.textContent = "Correct! Well done!";
-
-    } else {
-
-        result.textContent = "Incorrect! Please try again next time.";
-
+    if (!Object.prototype.hasOwnProperty.call(
+        correctAnswers,
+        question
+    )) {
+        return;
     }
 
-    // DISABLE ANSWER BUTTONS
+    const questionCard = document.querySelector(
+        '.question[data-question="' + question + '"]'
+    );
 
-    const questionCard = result.closest(".lesson-card");
-    const buttons = questionCard.querySelectorAll("button");
+    // Do not record an answer unless its question exists on the page.
+    if (!questionCard) {
+        return;
+    }
+
+    answeredQuestions.push(question);
+
+    const result = getElement("result" + question);
+
+    // Display explanation
+
+    if (result) {
+
+        let explanation = document.createElement("span");
+
+        explanation.className = "answer-explanation";
+
+        explanation.textContent = explanations[question];
+
+        result.textContent =
+            answer === correctAnswers[question]
+                ? "Correct! Well done! "
+                : "Incorrect! The correct answer is " +
+                  correctAnswers[question].toUpperCase() +
+                  ". ";
+
+        result.appendChild(explanation);
+
+        result.style.color =
+            answer === correctAnswers[question]
+                ? "green"
+                : "red";
+    }
+
+    // Update score
+
+    if (answer === correctAnswers[question]) {
+        score++;
+    }
+
+    // Disable ONLY buttons belonging to this question
+
+    const buttons = questionCard.querySelectorAll(
+        ".answers button"
+    );
 
     buttons.forEach(function(button) {
+
         button.disabled = true;
+
+        if (button === selectedButton) {
+            button.classList.add("selected-answer");
+        }
+
+        const buttonAnswer = button.getAttribute("onclick");
+
+        if (
+            buttonAnswer &&
+            buttonAnswer.includes(
+                "'" + correctAnswers[question] + "'"
+            )
+        ) {
+            button.classList.add("correct-answer");
+        }
     });
 
-    // UPDATE SCORE
+    // Update progress
 
-    const percentage = (score / 10) * 100;
+    updateQuizProgress();
 
-    document.getElementById("quizScore").textContent =
-        "Your Score: " + score + " / 10 (" + percentage + "%)";
+    // Check completion
 
-    // COMPLETE QUIZ
+    if (answeredQuestions.length === totalQuestions) {
 
-    if (answeredQuestions.length === 10) {
-
-        document.getElementById("quizScore").textContent =
-            "Quiz Completed! Your Final Score: " +
-            score + " / 10 (" + percentage + "%)";
-
-        showCertificateIfQualified(percentage);
+        completeQuiz();
     }
 }
 
 
-// CERTIFICATE FUNCTION
+// ============================================
+// 6. COMPLETE QUIZ
+// ============================================
 
-function showCertificateIfQualified(percentage) {
+function completeQuiz() {
 
-    const studentNameInput = document.getElementById("studentName");
-    const studentName = studentNameInput.value.trim();
+    const percentage =
+        Math.round((score / totalQuestions) * 100);
 
-    const certificateArea = document.getElementById("certificateArea");
+    const quizScore = getElement("quizScore");
 
-    if (!studentName) {
+    const quizMessage = getElement("quizMessage");
 
-        certificateArea.style.display = "none";
+    if (quizScore) {
 
-        alert("Please enter your full name to receive your certificate.");
+        quizScore.textContent =
+            "QUIZ COMPLETED! FINAL SCORE: " +
+            score +
+            " / " +
+            totalQuestions +
+            " (" +
+            percentage +
+            "%)";
+    }
 
-        studentNameInput.focus();
+    if (quizMessage) {
+
+        quizMessage.textContent =
+            percentage >= PASS_MARK
+                ? "Congratulations! You have passed the quiz. Your certificate is ready when you enter your name."
+                : "Keep practising! You need at least 70% to qualify for your certificate.";
+    }
+
+    showCertificateIfQualified();
+}
+
+
+// ============================================
+// 7. GENERATE CERTIFICATE
+// ============================================
+
+function showCertificateIfQualified() {
+
+    const certificate = getElement("certificate");
+
+    const studentNameInput = getElement("studentName");
+
+    if (!certificate || !studentNameInput) {
+        return;
+    }
+
+    const percentage =
+        Math.round((score / totalQuestions) * 100);
+
+    const studentName =
+        studentNameInput.value.trim();
+
+    // Hide certificate until quiz is completed
+
+    if (answeredQuestions.length !== totalQuestions) {
+
+        certificate.hidden = true;
 
         return;
     }
 
-    if (percentage >= 70) {
+    // Check pass mark
 
-        document.getElementById("certificateName").textContent =
-            studentName;
+    if (percentage < PASS_MARK) {
 
-        document.getElementById("certificateScore").textContent =
-            "Final Score: " + score + " / 10 (" + percentage + "%)";
+        certificate.hidden = true;
 
-        document.getElementById("certificateDate").textContent =
-            "Date of Completion: " + new Date().toLocaleDateString();
-
-        certificateArea.style.display = "block";
-
-    } else {
-
-        certificateArea.style.display = "none";
-
-        alert(
-            "You scored below 70%. Keep practising and try again to earn your certificate!"
-        );
+        return;
     }
+
+    // Require student name
+
+    if (!studentName) {
+
+        certificate.hidden = true;
+
+        const quizMessage = getElement("quizMessage");
+
+        if (quizMessage) {
+            quizMessage.textContent =
+                "You passed! Please enter your full name to generate your certificate.";
+        }
+
+        return;
+    }
+
+    // Fill certificate information
+
+    const certificateName = getElement("certificateName");
+
+    const certificateScore = getElement("certificateScore");
+
+    const certificateDate = getElement("certificateDate");
+
+    if (certificateName) {
+        certificateName.textContent = studentName;
+    }
+
+    if (certificateScore) {
+
+        certificateScore.textContent =
+            score +
+            " / " +
+            totalQuestions +
+            " (" +
+            percentage +
+            "%)";
+    }
+
+    if (certificateDate) {
+
+        certificateDate.textContent =
+            new Date().toLocaleDateString();
+    }
+
+    // SHOW CERTIFICATE
+
+    certificate.hidden = false;
+
+    certificate.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
 }
 
 
-// INITIAL SCORE AND PROGRESS
-
-document.getElementById("quizScore").textContent =
-    "Your Score: 0 / 10 (0%)";
-
-document.getElementById("quizProgressBar").style.width = "0%";
-
-document.getElementById("quizProgressText").textContent =
-    "Progress: 0 / 10 questions answered";
-
-
-// RESTART QUIZ
+// ============================================
+// 8. RESTART QUIZ
+// ============================================
 
 function restartQuiz() {
 
+    // Reset variables
+
     score = 0;
+
     answeredQuestions = [];
 
-    for (let i = 1; i <= 10; i++) {
+    // Reset all question feedback and buttons
 
-        const result = document.getElementById("result" + i);
+    document.querySelectorAll(".question").forEach(
+        function(questionCard) {
 
-        result.textContent = "";
+            const questionNumber =
+                questionCard.dataset.question;
 
-        const explanation = document.getElementById("explanation" + i);
+            const result =
+                getElement("result" + questionNumber);
 
-        if (explanation) {
-            explanation.textContent = "";
+            if (result) {
+                result.textContent = "";
+            }
+
+            const buttons =
+                questionCard.querySelectorAll(
+                    ".answers button"
+                );
+
+            buttons.forEach(function(button) {
+
+                button.disabled = false;
+
+                button.classList.remove(
+                    "selected-answer",
+                    "correct-answer"
+                );
+            });
         }
+    );
 
-        const questionCard = result.closest(".lesson-card");
+    // Hide certificate
 
-        const buttons = questionCard.querySelectorAll("button");
+    const certificate = getElement("certificate");
 
-        buttons.forEach(function(button) {
-            button.disabled = false;
-        });
+    if (certificate) {
+        certificate.hidden = true;
     }
 
-    document.getElementById("quizScore").textContent =
-        "Your Score: 0 / 10 (0%)";
+    // Reset message and make the quiz ready for another attempt.
+    const quizMessage = getElement("quizMessage");
 
-    document.getElementById("quizProgressBar").style.width = "0%";
+    if (quizMessage) {
+        quizMessage.textContent =
+            "Your quiz has been restarted. Your name is saved; answer all ten questions to see your result.";
+    }
 
-    document.getElementById("quizProgressText").textContent =
-        "Progress: 0 / 10 questions answered";
+    // Reset score and progress
 
-    // HIDE OLD CERTIFICATE
+    updateQuizProgress();
 
-    document.getElementById("certificateArea").style.display = "none";
+    // Return to top of quiz
+
+    const quiz = getElement("practice");
+
+    if (quiz) {
+
+        quiz.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
 }
 
 
-// AUTOMATICALLY ISSUE CERTIFICATE IF NAME IS ENTERED LATER
+// ============================================
+// 9. STUDENT NAME INPUT
+// ============================================
 
-document.getElementById("studentName").addEventListener("change", function() {
+function initialiseStudentName() {
 
-    if (answeredQuestions.length === 10) {
+    const studentNameInput = getElement("studentName");
 
-        const percentage = (score / 10) * 100;
-
-        showCertificateIfQualified(percentage);
+    if (!studentNameInput) {
+        console.warn("The studentName input was not found. Add it above the quiz questions.");
+        return;
     }
-});
+
+    studentNameInput.addEventListener("input", function () {
+        studentNameInput.setCustomValidity(
+            studentNameInput.value.trim()
+                ? ""
+                : "Please enter your full name."
+        );
+
+        if (answeredQuestions.length === totalQuestions) {
+            showCertificateIfQualified();
+        }
+    });
+
+    studentNameInput.addEventListener("blur", function () {
+        studentNameInput.value = studentNameInput.value.trim();
+    });
+}
+
+
+// ============================================
+// 10. PRINT CERTIFICATE
+// ============================================
+
+function printCertificate() {
+
+    const certificate = getElement("certificate");
+
+    if (!certificate || certificate.hidden) {
+        alert("Complete the quiz and qualify for your certificate first.");
+        return;
+    }
+
+    window.print();
+}
+
+
+// ============================================
+// 11. HTML EDITOR
+// ============================================
+
+function runPreview() {
+
+    const editor = getElement("htmlEditor");
+
+    const preview = getElement("htmlPreview");
+
+    if (!editor || !preview) {
+        return;
+    }
+
+    preview.srcdoc = editor.value;
+}
+
+
+function resetExample() {
+
+    const editor = getElement("htmlEditor");
+
+    const preview = getElement("htmlPreview");
+
+    if (!editor || !preview) {
+        return;
+    }
+
+    editor.value = `<h1>Hello, web designer!</h1>
+
+<p>I am learning HTML in Unit V.</p>
+
+<ul>
+    <li>Structure</li>
+    <li>Content</li>
+    <li>Links</li>
+</ul>`;
+
+    runPreview();
+}
+
+
+// ============================================
+// 12. MOBILE NAVIGATION
+// ============================================
+
+function initialiseNavigation() {
+
+    const menuToggle = getElement("menuToggle");
+
+    const mainNav = getElement("mainNav");
+
+    if (!menuToggle || !mainNav) {
+        return;
+    }
+
+    menuToggle.addEventListener("click", function() {
+
+        const isExpanded =
+            menuToggle.getAttribute("aria-expanded") === "true";
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(!isExpanded)
+        );
+
+        mainNav.classList.toggle("open");
+    });
+
+    mainNav.querySelectorAll("a").forEach(function(link) {
+
+        link.addEventListener("click", function() {
+
+            mainNav.classList.remove("open");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+        });
+    });
+}
+
+
+// ============================================
+// 13. BACK TO TOP
+// ============================================
+
+function initialiseBackToTop() {
+
+    const button = getElement("backToTop");
+
+    if (!button) {
+        return;
+    }
+
+    button.addEventListener("click", function() {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+}
+
+
+// ============================================
+// 14. INITIALISE WEBSITE
+// ============================================
+
+function initialiseWebsite() {
+
+    // Initialise quiz
+
+    updateQuizProgress();
+
+    // Restart button
+
+    const restartButton = getElement("restartQuiz");
+
+    if (restartButton) {
+
+        restartButton.addEventListener(
+            "click",
+            restartQuiz
+        );
+    }
+
+    // Student name
+
+    initialiseStudentName();
+
+    // Certificate printing
+
+    const printButton = getElement("printCertificate");
+
+    if (printButton) {
+
+        printButton.addEventListener(
+            "click",
+            printCertificate
+        );
+    }
+
+    // HTML editor
+
+    const runButton = getElement("runPreview");
+
+    if (runButton) {
+
+        runButton.addEventListener(
+            "click",
+            runPreview
+        );
+    }
+
+    const resetButton = getElement("resetEditor");
+
+    if (resetButton) {
+
+        resetButton.addEventListener(
+            "click",
+            resetExample
+        );
+    }
+
+    // Initial editor preview
+
+    runPreview();
+
+    // Navigation
+
+    initialiseNavigation();
+
+    // Back to top
+
+    initialiseBackToTop();
+
+    // Current year
+
+    const year = getElement("currentYear");
+
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
+
+    // Initial certificate state
+
+    const certificate = getElement("certificate");
+
+    if (certificate) {
+        certificate.hidden = true;
+    }
+
+    console.log(
+        "Unit V Dynamic Web Designing website loaded successfully!"
+    );
+}
+
+
+// ============================================
+// 15. START JAVASCRIPT
+// ============================================
+
+window.checkAnswer = checkAnswer;
+
+window.restartQuiz = restartQuiz;
+
+window.runPreview = runPreview;
+
+window.resetExample = resetExample;
+
+window.printCertificate = printCertificate;
+
+
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initialiseWebsite
+    );
+
+} else {
+
+    initialiseWebsite();
+}
